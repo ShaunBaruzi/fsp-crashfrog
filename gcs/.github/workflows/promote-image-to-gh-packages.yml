@@ -1,0 +1,18 @@
+name: promote-image-to-gh-packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      image-tag:
+        description: Additional Image Tag besides git short SHA. If empty 'latest' will be used/applied
+        required: false
+        type: string
+        default: "latest"
+
+jobs:
+  publish-image:
+    uses: Flutter-Global/fsp-base-cicd/.github/workflows/publish-to-packages.yml@main
+    with:
+      image-tag: ${{ inputs.image-tag }}
+    secrets:
+      GIT_TOKEN: ${{ secrets.GITHUB_TOKEN }}

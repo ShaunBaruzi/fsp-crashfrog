@@ -1,0 +1,47 @@
+services:
+  crashfrog-math-engine:
+    image: fsp-platform-local-fsp-math-engine
+    container_name: crashfrog-math-engine
+    command: ["node", "/usr/app/dist/src/main.js"]
+    volumes:
+      - /Users/shaun.baruzi/GitHub/CrashFrog/math/dist:/usr/app/dist:ro
+    environment:
+      RNG_ENDPOINT: ${FSP_RNG_URL}
+      GAME_MATH_ENDPOINT: 0.0.0.0:9093
+      ENV: ${FSP_ENV}
+      SERVICE_NAME: crashfrog-math-engine
+      OTEL_SDK_DISABLED: ${OTEL_SDK_DISABLED}
+    depends_on:
+      - fsp-rng
+    ports:
+      - "9093:9093"
+
+  crashfrog-fsp-gcs:
+    image: fsp-platform-local-fsp-gcs
+    container_name: crashfrog-fsp-gcs
+    volumes:
+      - /Users/shaun.baruzi/GitHub/CrashFrog/gcs/dist:/usr/app/dist:ro
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3042
+      GCS_ENDPOINT: 0.0.0.0:3042
+      GAME_MATH_ENDPOINT: crashfrog-math-engine:9093
+      SESSION_ENDPOINT: ${FSP_GSSNM_URL}
+      STATE_ENDPOINT: ${FSP_GSTTM_URL}
+      WAGERING_ENDPOINT: ${FSP_WA_GRPC_URL}
+      GAME_CONFIGURATION_ENDPOINT: ${FSP_LCS_GRPC_ENDPOINT}
+      GAME_TYPE: C&T
+      GAME_VERSION: 1.0.0
+      ENV: ${FSP_ENV}
+      SERVICE_NAME: crashfrog-fsp-gcs
+      SISAL_WAGERING_ENDPOINT: ${FSP_CA_ENDPOINT}
+      SISAL_BRAND_ENV_ID: ${SISAL_BRAND_ENV_ID}
+      LOG_LEVEL: ${FSP_LOG_LEVEL}
+      OTEL_SDK_DISABLED: ${OTEL_SDK_DISABLED}
+    depends_on:
+      - fsp-game-state-manager
+      - crashfrog-math-engine
+    ports:
+      - "3042:3042"
+
+

@@ -1,0 +1,13 @@
+name: dev-deploy
+
+on:
+  push:
+    branches:
+      - 'main'
+
+jobs:
+  build-image:
+    uses: Flutter-Global/fsp-base-cicd/.github/workflows/build-publish-image-ecr.yml@main
+    secrets:
+      GIT_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

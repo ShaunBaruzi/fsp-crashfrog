@@ -1,0 +1,8 @@
+applicationName : "fsp-math-engine"
+applicationPort : 3013
+applicationProtocol: "grpc"
+
+envVariables: 
+  GAME_MATH_ENDPOINT: "0.0.0.0:3013"
+  RNG_ENDPOINT: "fsp-rng:3005"
+  SERVICE_NAME: "math-engine"

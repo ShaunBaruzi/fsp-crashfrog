@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+exec < /dev/tty || echo "No TTY, skipping prompt"
+npm run check-critical-files
+
+npx lint-staged && npm run format && npm run test && npm run test:e2e

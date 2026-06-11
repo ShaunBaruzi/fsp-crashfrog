@@ -1,0 +1,124 @@
+{
+  "name": "fsp-gcs",
+  "version": "0.0.1",
+  "engines": {
+    "node": "20.10.0"
+  },
+  "description": "",
+  "author": "",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "node node_modules/@flutter-global/fsp-core-common/dist/scripts/build-script.js",
+    "log-output-hashes": "node node_modules/@flutter-global/fsp-core-common/dist/scripts/log-output-hashes.js",
+    "compare-output-hashes": "node node_modules/@flutter-global/fsp-core-common/dist/scripts/compare-hashes.js",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:debug": "nest start --debug --watch",
+    "start:prod": "node dist/main",
+    "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:cov": "jest --coverage",
+    "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "prepare": "husky install",
+    "lint-staged": "lint-staged",
+    "check-env": "ts-node ./check-env.ts",
+    "stryker": "npx stryker run",
+    "check-critical-files": "node node_modules/@flutter-global/fsp-core-common/dist/scripts/critical-files-guard.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.987.0",
+    "@flutter-global/fsp-core-common": "3.36.0",
+    "@flutter-global/fsp-opentelemetry-instrumentation-node": "^0.0.6",
+    "@flutter-global/fsp-platform-proto": "1.30.0",
+    "@grpc/grpc-js": "^1.11.1",
+    "@grpc/proto-loader": "^0.7.10",
+    "@kafkajs/confluent-schema-registry": "^4.0.8",
+    "@nestjs/common": "^11.1.17",
+    "@nestjs/config": "^4.0.4",
+    "@nestjs/core": "^11.1.18",
+    "@nestjs/microservices": "^11.1.19",
+    "@nestjs/platform-express": "^11.1.18",
+    "cassandra-driver": "^4.7.2",
+    "dotenv": "^16.3.1",
+    "kafkajs": "^2.2.4",
+    "nestjs-cls": "^6.2.0",
+    "nestjs-grpc-reflection": "^0.2.2",
+    "node-cache": "^5.1.2",
+    "reflect-metadata": "^0.1.13",
+    "rxjs": "^7.8.1",
+    "uuid": "^11.1.0",
+    "winston": "^3.19.0",
+    "xstate": "^4.38.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.23.0",
+    "@golevelup/ts-jest": "^1.2.1",
+    "@nestjs/cli": "^11.0.16",
+    "@nestjs/schematics": "^11.0.9",
+    "@nestjs/testing": "^11.1.13",
+    "@stryker-mutator/jest-runner": "^9.5.1",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.2.3",
+    "@types/supertest": "^6.0.3",
+    "eslint": "^9.23.0",
+    "eslint-config-prettier": "^10.1.1",
+    "eslint-plugin-prettier": "^5.2.5",
+    "globals": "^17.3.0",
+    "grpc-tools": "^1.12.4",
+    "husky": "^9.1.7",
+    "jest": "^30.2.0",
+    "lint-staged": "^16.2.7",
+    "prettier": "^3.8.1",
+    "source-map-support": "^0.5.21",
+    "supertest": "^7.2.2",
+    "ts-jest": "^29.4.6",
+    "ts-loader": "^9.5.4",
+    "ts-node": "^10.9.2",
+    "ts-proto": "^1.181.1",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.29.0"
+  },
+  "jest": {
+    "moduleFileExtensions": [
+      "js",
+      "json",
+      "ts"
+    ],
+    "rootDir": "src",
+    "testRegex": ".*\\.spec\\.ts$",
+    "transform": {
+      "^.+\\.(t|j)s$": "ts-jest"
+    },
+    "collectCoverageFrom": [
+      "**/*.(t|j)s",
+      "!**/build-script.js",
+      "!**/app.module.ts",
+      "!**/main.ts"
+    ],
+    "coverageDirectory": "../coverage",
+    "testEnvironment": "node",
+    "setupFilesAfterEnv": [
+      "<rootDir>/../test/jest.setup.ts"
+    ],
+    "moduleNameMapper": {
+      "^src/(.*)$": "<rootDir>/$1"
+    }
+  },
+  "overrides": {
+    "nestjs-axios-retry": {
+      "@nestjs/common": "^11.1.17",
+      "@nestjs/core": "^11.1.17"
+    }
+  },
+  "lint-staged": {
+    "*.{js,ts}": [
+      "npm run check-env && eslint \"{src,apps,libs,test}/**/*.ts\" --fix"
+    ]
+  }
+}

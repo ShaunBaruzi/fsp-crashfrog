@@ -1,0 +1,10 @@
+
+envVariables: 
+  ENV: "fsp-dev"
+
+serviceAccount:
+  name: "ew1-dev-fsp-read-all-secrets" 
+  
+ingress:
+  hosts:
+    - host: "math-engine.dev.nonprod.flutterstudios.com"

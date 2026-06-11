@@ -1,0 +1,14 @@
+name: pr-scan
+
+on:
+  pull_request:
+    types: [opened, reopened, edited, synchronize]
+    branches:
+      - main
+
+jobs:
+  scan-code:
+    uses: Flutter-Global/fsp-base-cicd/.github/workflows/sonar-cloud.yml@main
+    secrets:
+      GIT_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SONAR_TOKEN: ${{ secrets.ORG_SONAR_TOKEN }}

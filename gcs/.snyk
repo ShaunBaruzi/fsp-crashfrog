@@ -1,0 +1,51 @@
+# Snyk (https://snyk.io) policy file, patches or ignores known vulnerabilities.
+# ignores vulnerabilities until expiry date; change duration by modifying expiry date
+ignore:
+  SNYK-JS-AXIOS-15969258:
+    - "*":
+        reason: Dependency cannot be upgraded at this time.
+        expires: 2026-06-30T23:59:59.000Z
+        created: 2026-04-14T00:00:00.000Z
+  SNYK-JS-AXIOS-15965856:
+    - "*":
+        reason: Dependency cannot be upgraded at this time.
+        expires: 2026-06-30T23:59:59.000Z
+        created: 2026-04-14T00:00:00.000Z
+  SNYK-JS-BRACEEXPANSION-15789759:
+    - "*":
+        reason: Dependency cannot be upgraded at this time.
+        expires: 2026-06-30T23:59:59.000Z
+        created: 2026-04-14T00:00:00.000Z
+  SNYK-JS-FASTXMLPARSER-15677840:
+    - "*":
+        reason: Dependency cannot be upgraded at this time.
+        expires: 2026-06-30T23:59:59.000Z
+        created: 2026-04-14T00:00:00.000Z
+  SNYK-JS-FASTXMLPARSER-15699647:
+    - "*":
+        reason: Dependency cannot be upgraded at this time.
+        expires: 2026-06-30T23:59:59.000Z
+        created: 2026-04-14T00:00:00.000Z
+  SNYK-JS-LODASH-15869625:
+    - "*":
+        reason: Dependency cannot be upgraded at this time.
+        expires: 2026-06-30T23:59:59.000Z
+        created: 2026-04-14T00:00:00.000Z
+  SNYK-JS-PATHTOREGEXP-15789763:
+    - "*":
+        reason: Dependency cannot be upgraded at this time.
+        expires: 2026-06-30T23:59:59.000Z
+        created: 2026-04-14T00:00:00.000Z
+  SNYK-JS-PATHTOREGEXP-15789765:
+    - "*":
+        reason: Dependency cannot be upgraded at this time.
+        expires: 2026-06-30T23:59:59.000Z
+        created: 2026-04-14T00:00:00.000Z
+  SNYK-JS-PROTOBUFJS-16094665:
+    - "*":
+        reason: Dependency cannot be upgraded at this time.
+        expires: 2026-06-30T23:59:59.000Z
+        created: 2026-04-14T00:00:00.000Z
+
+patch: {}
+version: v1.25.1

@@ -1,0 +1,81 @@
+name: nonprod-build-publish
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  packages: read
+  contents: read
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      package-version: ${{ steps.build-npm.outputs.package-version }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Build NPM
+        uses: Flutter-Global/fsp-base-cicd/.github/actions/build-publish-npm@main
+        id: build-npm
+        with:
+          publish-artifact: false
+          node-version: '20.x'
+          npm-build-task: build
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Archive artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-artifacts
+          path: dist
+
+  publish-dev-qa:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - environment: dev
+            account-id: '006880582593'
+            bucket: 'ew1-dev-game-clients'
+          - environment: qa
+            account-id: '463099731564'
+            bucket: 'ew1-qa-game-clients'
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: npm-artifacts
+          path: dist
+      - name: Publish to S3 ${{ matrix.environment}}
+        uses: Flutter-Global/fsp-base-cicd/.github/actions/publish-npm-to-s3@main
+        with:
+          account-id: ${{ matrix.account-id }}
+          region: eu-west-1
+          bucket: ${{ matrix.bucket }}
+          bucket-key: hilo
+          folder: dist
+          version: ${{ needs.build.outputs.package-version }}
+
+  publish-cert:
+    needs: [ build, publish-dev-qa]
+    runs-on: ubuntu-latest
+    environment: cert
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: npm-artifacts
+          path: dist
+      - name: Publish to S3 ${{ matrix.environment}}
+        uses: Flutter-Global/fsp-base-cicd/.github/actions/publish-npm-to-s3@main
+        with:
+          account-id: 501135317148
+          region: eu-west-1
+          bucket: ew1-cert-game-clients
+          bucket-key: hilo
+          folder: dist
+          version: ${{ needs.build.outputs.package-version }}

@@ -1,0 +1,26 @@
+.GameContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100vh;
+  margin-right: 10%;
+  margin-left: 10%;
+
+  @media (max-width: 480px) {
+    margin: 0 40px;
+  }
+}
+
+.betInput {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.betButton:disabled {
+  background-color: gray;
+}
+
+.inputAmount {
+  line-height: 20px;
+}

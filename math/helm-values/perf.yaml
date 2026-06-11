@@ -1,0 +1,7 @@
+
+envVariables: 
+  ENV: "fsp-perf"
+
+serviceAccount:
+  name: "ew1-perf-fsp-read-all-secrets" 
+  

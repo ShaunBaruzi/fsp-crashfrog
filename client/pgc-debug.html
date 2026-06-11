@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="pgcUI.css" />
+
+    <title>Vite + React + TS</title>
+  </head>
+  <body>
+    <script>
+      const pgcConfigurationData = {
+        gameConfig: { config: { currencyCode: "EUR" } },
+        loadingScreenProps: {
+          variant: "ellipse",
+          backgroundColor: "#123456",
+          backgroundImage:
+            "https://img.rationalcdn.com/starsweb/prod/23199_0.jpg",
+          blur: true,
+        },
+        operatorContext:
+          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwbGF5ZXJJZCI6InBsYXllcjEiLCJ0eXBlIjoib3BlcmF0b3JDb250ZXh0IiwiaWF0IjoxNzIwNzY2MzYyLCJleHAiOjE3MjA3Njk5NjJ9.E3zDrw1dq-rbtYmoyhOdyaho1IMoBN6IMmb9s7SmoBY",
+        commServiceUrl:
+          "wss://communication-service.dev.nonprod.flutterstudios.com",
+        gameId: "c29e06fb-8f8a-4994-b262-c75857445a70",
+      };
+    </script>
+    <script type="module" src="pgcUI.js"></script>
+    <script type="module" src="pgcCore.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+    <div id="root"></div>
+  </body>
+</html>

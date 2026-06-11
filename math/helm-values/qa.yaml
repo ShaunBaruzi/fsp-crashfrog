@@ -1,0 +1,7 @@
+
+envVariables: 
+  ENV: "fsp-qa"
+
+serviceAccount:
+  name: "ew1-qa-fsp-read-all-secrets" 
+  

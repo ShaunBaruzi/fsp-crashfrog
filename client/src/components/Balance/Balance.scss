@@ -1,0 +1,50 @@
+.balance {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  text-align: left;
+
+  &__label {
+    color: white;
+    margin: 0px;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  &__value {
+    color: white;
+    margin: 0px;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 700;
+    @media (min-width: 768px) {
+      font-size: 53px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .balance {
+      &__label {
+        font-size: 20px;
+      }
+      &__value {
+        font-size: 22px;
+      }
+    }
+  }
+  @media (min-width: 768px) {
+    .balance {
+      margin-left: 12px;
+      margin-right: 12px;
+
+      &__label {
+        font-size: 18px;
+      }
+      &__value {
+        font-size: 20px;
+      }
+    }
+  }
+}

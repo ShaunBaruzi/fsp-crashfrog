@@ -1,0 +1,7 @@
+replicaCount: 2
+
+envVariables: 
+  ENV: "fsp-cert"
+
+serviceAccount:
+  name: "ew1-cert-fsp-read-all-secrets" 

@@ -1,0 +1,7 @@
+# [FILE_PURPOSE] List of critical files in this app
+
+[ADM]
+/usr/app/dist/src/state-machine/critical-machine-context.service.js
+/usr/app/dist/src/state-machine/transactional-data.service.js
+/usr/app/dist/src/casino/critical-casino.service.js
+/usr/app/dist/src/utils/critical-helper-functions.js

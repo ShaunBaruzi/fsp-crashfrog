@@ -1,0 +1,20 @@
+name: main-build-publish
+
+on:
+  push:
+    branches:
+      - 'main'
+
+permissions:
+  packages: write
+  contents: read
+  id-token: write  
+
+jobs:
+  build-publish-image:
+    uses: Flutter-Global/fsp-base-cicd/.github/workflows/scan-code-build-publish-image.yml@main
+    secrets:
+      git-token: ${{ secrets.GITHUB_TOKEN }}
+      sonar-token: ${{ secrets.ORG_SONAR_TOKEN }}
+      snyk-token: ${{ secrets.FSP_SNYK_TOKEN }}
+      slack-webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}

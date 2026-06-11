@@ -1,0 +1,8 @@
+# These owners will be the default owners for everything in
+# the repo. Unless a later match takes precedence,
+# fsp-reviewers team will be requested for
+# review when someone opens a pull request.
+*       @Flutter-Global/fsp-reviewers @Flutter-Global/fsp-ruby
+
+# owners of the .github folder configurations
+/.github/ @Flutter-Global/fsp-devops @Flutter-Global/fsp-reviewers
