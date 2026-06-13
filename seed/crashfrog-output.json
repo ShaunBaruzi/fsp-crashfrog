@@ -1,7 +1,7 @@
 {
-  "gamePackageId": "f3909ce1-5b78-11f1-9df6-c996d279ddea",
-  "gameVariantId": "f393aa21-5b78-11f1-9df6-c996d279ddea",
-  "runProfileId": "f3969051-5b78-11f1-9df6-c996d279ddea",
-  "brandEnvironmentId": "6db6eac1-547f-11f1-b314-799e1c54885d",
+  "gamePackageId": "32cc8e51-6641-11f1-b2d1-05e2bc0c0c4e",
+  "gameVariantId": "4d699af1-6641-11f1-b2d1-05e2bc0c0c4e",
+  "runProfileId": "4d6cf651-6641-11f1-b2d1-05e2bc0c0c4e",
+  "brandEnvironmentId": "c1688ea1-6639-11f1-b2d1-05e2bc0c0c4e",
   "engineUrl": "crashfrog-fsp-gcs:3042"
 }

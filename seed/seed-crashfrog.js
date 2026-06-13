@@ -9,8 +9,8 @@ import { seedAllGameConfigurations } from "./game-configurations.js";
 const execAsync = promisify(exec);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const PLATFORM_LOCAL_ROOT = "/Users/shaun.baruzi/GitHub/fsp-platform-local";
-const CRASHFROG_ROOT = "/Users/shaun.baruzi/GitHub/CrashFrog";
+const PLATFORM_LOCAL_ROOT = "/Users/shaun.baruzi/Documents/GitHub/fsp-platform-local";
+const CRASHFROG_ROOT = "/Users/shaun.baruzi/Documents/GitHub/fsp-crashfrog";
 const CLIENT_ROOT = path.join(CRASHFROG_ROOT, "client");
 const ROUTING_ENV_PATH = path.join(CRASHFROG_ROOT, "routing.env");
 const OUTPUT_PATH = path.join(__dirname, "crashfrog-output.json");
@@ -61,8 +61,8 @@ const STUDIO_DATA = { name: "CoreGaming" };
 const CRASHFROG_GAME = {
   GAME_PROJECT_DATA: {
     name: "CrashFrog Project",
-    description: "A cloned HiLo game for local development",
-    gameType: "C&T",
+    description: "A crash game for local development",
+    gameType: "Casual",
   },
   GAME_PACKAGE_DATA: {
     name: "CrashFrog Game Package",
@@ -70,9 +70,11 @@ const CRASHFROG_GAME = {
   },
   GAME_VARIANT_DATA: {
     variantName: "CrashFrog",
-    variantDescription: "A cloned HiLo game variant",
+    variantDescription: "A crash game variant",
     gameVersion: "1.0.0",
     rtp: "99.9%",
+    expectedRtpDeviance: "99",
+    standardDeviance: "1.0",
     volatility: "High",
     gameDynamic: 1,
     unregulated: false,

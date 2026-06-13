@@ -4,7 +4,7 @@ services:
     container_name: crashfrog-math-engine
     command: ["node", "/usr/app/dist/src/main.js"]
     volumes:
-      - /Users/shaun.baruzi/GitHub/CrashFrog/math/dist:/usr/app/dist:ro
+      - /Users/shaun.baruzi/Documents/GitHub/fsp-crashfrog/math/dist:/usr/app/dist:ro
     environment:
       RNG_ENDPOINT: ${FSP_RNG_URL}
       GAME_MATH_ENDPOINT: 0.0.0.0:9093
@@ -20,7 +20,7 @@ services:
     image: fsp-platform-local-fsp-gcs
     container_name: crashfrog-fsp-gcs
     volumes:
-      - /Users/shaun.baruzi/GitHub/CrashFrog/gcs/dist:/usr/app/dist:ro
+      - /Users/shaun.baruzi/Documents/GitHub/fsp-crashfrog/gcs/dist:/usr/app/dist:ro
     environment:
       HOST: 0.0.0.0
       PORT: 3042

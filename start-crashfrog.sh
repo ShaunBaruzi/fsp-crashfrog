@@ -2,8 +2,7 @@
 set -euo pipefail
 
 route_files=(
-  /Users/shaun.baruzi/GitHub/fsp-native-blackjack/routing.env
-  /Users/shaun.baruzi/GitHub/CrashFrog/routing.env
+  /Users/shaun.baruzi/Documents/GitHub/fsp-crashfrog/routing.env
 )
 
 merged_routing_env="$(mktemp)"
@@ -39,13 +38,13 @@ process.stdout.write(`FSP_CS_LOCAL_GCS_URLS=${JSON.stringify(mergedRoutes)}\n`);
 NODE
 
 compose_args=(
-  -f /Users/shaun.baruzi/GitHub/fsp-platform-local/compose.yml
-  -f /Users/shaun.baruzi/GitHub/fsp-platform-local/compose.misc.yml
-  -f /Users/shaun.baruzi/GitHub/fsp-platform-local/compose.vendor.yml
-  -f /Users/shaun.baruzi/GitHub/fsp-platform-local/compose.games.yml
-  -f /Users/shaun.baruzi/GitHub/CrashFrog/docker-compose.crashfrog.yml
-  --env-file /Users/shaun.baruzi/GitHub/fsp-platform-local/secrets.env
-  --env-file /Users/shaun.baruzi/GitHub/fsp-platform-local/config.env
+  -f /Users/shaun.baruzi/Documents/GitHub/fsp-platform-local/compose.yml
+  -f /Users/shaun.baruzi/Documents/GitHub/fsp-platform-local/compose.misc.yml
+  -f /Users/shaun.baruzi/Documents/GitHub/fsp-platform-local/compose.vendor.yml
+  -f /Users/shaun.baruzi/Documents/GitHub/fsp-platform-local/compose.games.yml
+  -f /Users/shaun.baruzi/Documents/GitHub/fsp-crashfrog/docker-compose.crashfrog.yml
+  --env-file /Users/shaun.baruzi/Documents/GitHub/fsp-platform-local/secrets.env
+  --env-file /Users/shaun.baruzi/Documents/GitHub/fsp-platform-local/config.env
   --env-file "$merged_routing_env"
 )
 

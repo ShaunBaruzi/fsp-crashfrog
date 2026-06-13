@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 
 export default defineConfig({
-  base: "http://host.docker.internal:8084/assets/f3909ce1-5b78-11f1-9df6-c996d279ddea/web/",
+  base: "http://host.docker.internal:8084/assets/32cc8e51-6641-11f1-b2d1-05e2bc0c0c4e/web/",
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },
   },
